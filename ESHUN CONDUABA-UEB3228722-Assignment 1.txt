@@ -1,0 +1,56 @@
+
+summarized_code = """
+import 'package:flutter/material.dart';
+
+void main() => runApp(StudentApp());
+
+class StudentApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) =>
+      MaterialApp(debugShowCheckedModeBanner: false, home: Home());
+}
+
+class Home extends StatefulWidget {
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  int count = 0;
+  final email = TextEditingController(), pass = TextEditingController();
+  String msg = "";
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text("Student Info")),
+        body: Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(children: [
+            Text("Name: Eshun\\nCourse: IT\\nUniversity: UENR",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ElevatedButton(
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Hello Eshun! Welcome!"))),
+                child: Text("Show Alert")),
+            Text("Students: $count", style: TextStyle(fontSize: 20)),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              IconButton(onPressed: () => setState(() => count++), icon: Icon(Icons.add)),
+              IconButton(onPressed: () => setState(() { if (count > 0) count--; }), icon: Icon(Icons.remove)),
+            ]),
+            TextField(controller: email, decoration: InputDecoration(labelText: "Email")),
+            TextField(controller: pass, obscureText: true, decoration: InputDecoration(labelText: "Password")),
+            ElevatedButton(
+                onPressed: () => setState(() {
+                      msg = (!email.text.contains("@") || pass.text.length < 6)
+                          ? "Invalid Email/Password"
+                          : "Login Successful!";
+                    }),
+                child: Text("Login")),
+            Text(msg, style: TextStyle(color: Colors.red)),
+            Image.network("https://via.placeholder.com/150", height: 120, width: 120, fit: BoxFit.cover),
+          ]),
+        ),
+      );
+}
+"""
